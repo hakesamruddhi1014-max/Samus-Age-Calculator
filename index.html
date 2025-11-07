@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sam's Smart Age Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <header class="top">
+      <h1>🧠 Sam's Smart Age Calculator</h1>
+      <p class="lead">Get exact age in years, months & days — choose calendar or type manually ✍️📅</p>
+    </header>
+
+    <form id="ageForm" onsubmit="event.preventDefault(); calculateAge();">
+      <div class="row">
+        <label for="birthDate">Birth date</label>
+        <input id="birthDate" placeholder="YYYY-MM-DD"
+               onfocus="this.type='date'" 
+               onblur="if(!this.value) this.type='text'">
+      </div>
+
+      <div class="row">
+        <label for="targetDate">Target date (optional — leave blank for today)</label>
+        <input id="targetDate" placeholder="YYYY-MM-DD"
+               onfocus="this.type='date'"
+               onblur="if(!this.value) this.type='text'">
+      </div>
+
+      <div class="controls">
+        <button type="button" id="calcBtn" onclick="calculateAge()">Calculate</button>
+        <button type="button" class="ghost" onclick="resetForm()">Clear</button>
+      </div>
+    </form>
+
+    <section id="resultCard" aria-live="polite">
+      <p id="result" class="result-text">Enter birth date and press Calculate ✅</p>
+      <div id="extra" class="extra-info" aria-hidden="true"></div>
+    </section>
+
+    <footer class="foot">© 2025 Sam's Age Calculator — Designeds with ❤️ by Samruddhi S. Hake</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
